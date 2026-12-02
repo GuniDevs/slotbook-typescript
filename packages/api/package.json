@@ -1,0 +1,10 @@
+{
+  "name": "@slotbook/api",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@slotbook/core": "1.0.0",
+    "express": "4.21.1",
+    "zod": "3.23.8"
+  }
+}

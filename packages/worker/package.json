@@ -1,0 +1,8 @@
+{
+  "name": "@slotbook/worker",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@slotbook/core": "1.0.0"
+  }
+}

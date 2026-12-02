@@ -1,0 +1,23 @@
+{
+  "name": "slotbook",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/api",
+    "packages/worker"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "tsc -b && node --test",
+    "start": "node packages/api/dist/src/server.js"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/node": "22.9.0",
+    "typescript": "5.6.3"
+  }
+}
