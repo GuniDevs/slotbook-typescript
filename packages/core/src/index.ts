@@ -6,3 +6,4 @@ export * from "./policy.js";
 export * from "./repository.js";
 export * from "./bookingService.js";
 export * from "./reports.js";
+export * from "./waitlist.js";
