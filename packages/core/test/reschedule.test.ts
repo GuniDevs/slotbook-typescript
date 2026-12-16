@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { setup } from "./fixtures.js";
 
 const ann = { userId: "ann", role: "customer" as const };
