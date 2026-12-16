@@ -12,12 +12,14 @@
   },
   "scripts": {
     "build": "tsc -b",
-    "test": "tsc -b && node --test",
+    "test": "tsc -b && vitest run",
     "start": "node packages/api/dist/src/server.js"
   },
   "devDependencies": {
     "@types/express": "4.17.21",
     "@types/node": "22.9.0",
-    "typescript": "5.6.3"
+    "@vitest/coverage-v8": "^3.2.4",
+    "typescript": "5.6.3",
+    "vitest": "^3.2.4"
   }
 }

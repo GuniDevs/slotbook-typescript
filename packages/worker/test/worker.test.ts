@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { BookingService, MemoryRepository } from "@slotbook/core";
 import { Outbox } from "../src/outbox.js";
 import { ReminderJob } from "../src/reminders.js";

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { DomainError, revenueReport } from "../src/index.js";
 import { setup } from "./fixtures.js";
 

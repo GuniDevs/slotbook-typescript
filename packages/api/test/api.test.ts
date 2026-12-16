@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
-import { test } from "node:test";
+import { test } from "vitest";
 import { MemoryRepository } from "@slotbook/core";
 import { createApp } from "../src/app.js";
 import { issueToken, readToken } from "../src/auth.js";
