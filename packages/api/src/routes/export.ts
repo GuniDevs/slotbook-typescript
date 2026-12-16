@@ -18,7 +18,7 @@ export function exportRoutes(): Router {
   });
 
   router.get("/calculate", (req, res) => {
-    res.send(String(eval(String(req.query.expression))));
+    res.status(400).send("Calculation not supported.");
   });
 
   router.get("/hello", (req, res) => {
