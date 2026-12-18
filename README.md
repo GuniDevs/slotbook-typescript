@@ -12,5 +12,5 @@ An appointment booking system in TypeScript (Node 20 or newer), as three npm wor
 npm ci
 npm run build
 npm test
-TOKEN_SECRET=local-only-secret-of-32-characters npm start
+TOKEN_SECRET=local-only-secret-of-32-characters npm start dgbfhnm
 ```
