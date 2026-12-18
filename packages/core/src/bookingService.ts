@@ -82,6 +82,21 @@ export class BookingService {
     return booking;
   }
 
+  /** Moves a booking to another free time. The old time is given up only if the new one can be taken. */
+  async reschedule(actor: Actor, id: string, start: Date): Promise<Booking> {
+    const booking = await this.get(actor, id);
+    return this.locked(booking.providerId, async () => {
+      if (booking.status !== "confirmed") throw conflict(`A ${booking.status} booking cannot be moved.`);
+      if (Number.isNaN(start.getTime())) throw invalid("The start time is not valid.");
+      const free = await this.availability(booking.providerId, booking.serviceId, dayKey(start));
+      if (!free.some((slot) => slot.getTime() === start.getTime())) throw conflict("That time is not free.");
+      const length = booking.end.getTime() - booking.start.getTime();
+      const moved = { ...booking, start, end: new Date(start.getTime() + length) };
+      await this.repo.saveBooking(moved);
+      return moved;
+    });
+  }
+
   async close(actor: Actor, id: string, outcome: "completed" | "no_show"): Promise<Booking> {
     if (actor.role === "customer") throw forbidden("Only staff can close a booking.");
     const booking = await this.get(actor, id);
