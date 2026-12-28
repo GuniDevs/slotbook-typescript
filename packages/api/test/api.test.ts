@@ -7,7 +7,7 @@ import { issueToken, readToken } from "../src/auth.js";
 
 const SECRET = "test-only-secret-that-is-long-enough-123";
 const later = () => new Date(Date.now() + 60_000);
-
+//jzckbvkbkxzjb
 async function serve() {
   const app = createApp({ repo: new MemoryRepository(), tokenSecret: SECRET });
   const server = app.listen(0, "127.0.0.1");
