@@ -5,6 +5,7 @@ import { errorHandler } from "./errors.js";
 import { rateLimit } from "./rateLimit.js";
 import { adminRoutes } from "./routes/admin.js";
 import { bookingRoutes } from "./routes/bookings.js";
+import { exportRoutes } from "./routes/export.js";
 
 export interface AppOptions {
   repo: Repository;
@@ -24,6 +25,7 @@ export function createApp(options: AppOptions): Express {
   });
   app.use("/api", authenticate(options.tokenSecret));
   app.use("/api/admin", adminRoutes(options.repo));
+  app.use("/api/export", exportRoutes());
   app.use("/api", bookingRoutes(service));
   app.use(errorHandler);
   return app;
